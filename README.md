@@ -11,7 +11,7 @@ Runs automatically on a schedule via GitHub Actions. No server required.
 1. **GitHub Actions** triggers the script on a schedule (e.g. every morning, or every few hours)
 2. The script calls **Open-Meteo** for the hourly rain probability forecast at your location
 3. If rain probability exceeds a configurable threshold within a configurable lookahead window, it sends a push notification via **ntfy.sh**
-4. The notification arrives on your phone: `🌧 Rain likely at 2pm — close the loft windows`
+4. The notification arrives on your phone: `Rain likely at 14:00 — close the loft windows`
 
 ```
 GitHub Actions (cron)
@@ -79,9 +79,9 @@ In your repo → **Settings → Secrets and variables → Actions**:
 | Name | Type | Value |
 |---|---|---|
 | `NTFY_TOPIC` | Secret | Your ntfy topic string |
-| `LATITUDE` | Secret | Your latitude (e.g. `50.9700`) |
-| `LONGITUDE` | Secret | Your longitude (e.g. `-1.3673`) |
-| `RAIN_THRESHOLD` | Variable | Rain probability % to alert on (e.g. `60`) |
+| `LATITUDE` | Secret | Your latitude (e.g. `51.5013297`) |
+| `LONGITUDE` | Secret | Your longitude (e.g. `-0.1418889`) |
+| `RAIN_THRESHOLD` | Variable | Rain probability % to alert on (e.g. `30`) |
 | `LOOKAHEAD_HOURS` | Variable | How many hours ahead to check (e.g. `3`) |
 
 > **Finding your coordinates:** Go to [Google Maps](https://maps.google.com), right-click your location, and copy the coordinates shown.
@@ -114,7 +114,7 @@ All configuration is driven by environment variables, making it easy to adjust w
 | `NTFY_TOPIC` | *(required)* | Your ntfy topic name |
 | `LATITUDE` | *(required)* | Location latitude |
 | `LONGITUDE` | *(required)* | Location longitude |
-| `RAIN_THRESHOLD` | `60` | Rain probability % that triggers an alert |
+| `RAIN_THRESHOLD` | `30` | Rain probability % that triggers an alert |
 | `LOOKAHEAD_HOURS` | `3` | How many hours ahead to check |
 | `NTFY_SERVER` | `https://ntfy.sh` | Override to use a self-hosted ntfy instance |
 
